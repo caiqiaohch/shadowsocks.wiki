@@ -1,10 +1,14 @@
 本文梳理linux上使用shadowsocks的一些方法和坑
 
-*[centos]
+* [centos]
 
- yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
 
-*[ubuntu]
+***
+yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
+
+***
+
+* [ubuntu]
 
  apt-get -y install python python-dev python-pip python-setuptools python-m2crypto curl wget unzip gcc swig automake make perl cpio build-essential 
 
@@ -126,4 +130,5 @@ sudo service privoxy restart
 命令行配置
 export http_proxy="127.0.0.1:8118"
 export https_proxy="127.0.0.1:8118"
+
 
