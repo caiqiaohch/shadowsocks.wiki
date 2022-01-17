@@ -24,16 +24,16 @@ sudo pip3 install shadowsocks
 
 编写/etc/shadowsocks.json文件，也可以自己定义
 
-{{{{}}}
-{{{    "server": "0.0.0.0",}}}
-{{{    "local_address": "127.0.0.1",}}}
-{{{    "local_port": 1080,}}}
-{{{    "port_password": {}}}
-{{{        "1234": "xxxx"}}}
-{{{    },}}}
-{{{    "timeout": 600,}}}
-{{{    "method": "aes-256-cfb"}}}
-{{{}}}}
+{
+    "server": "0.0.0.0",
+    "local_address": "127.0.0.1",
+    "local_port": 1080,
+    "port_password": {
+        "1234": "xxxx"
+    },
+    "timeout": 600,
+    "method": "aes-256-cfb"
+}
 
 
 配置都能看懂，就不详细说明了
