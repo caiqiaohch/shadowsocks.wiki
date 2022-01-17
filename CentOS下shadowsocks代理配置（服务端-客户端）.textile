@@ -2,23 +2,23 @@
 
 * [centos]
 
-
-`yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto`
-
-
+<pre><code>
+yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
+</code></pre>
 
 * [ubuntu]
 
-`
+<pre><code>
  apt-get -y install python python-dev python-pip python-setuptools python-m2crypto curl wget unzip gcc swig automake make perl cpio build-essential 
-`
+</code></pre>
 
 一、安装
 shadowsocks服务端和客户端都可以使用python3-pip进行安装，比较方便
 最好用管理员权限装，可以所有用户使用，否则只会装到${HOME}/.local/bin下面
-`
+
+<pre><code>
 sudo pip3 install shadowsocks
-`
+</code></pre>
 
  二、服务端配置
 
@@ -43,9 +43,9 @@ sudo pip3 install shadowsocks
 用下面的命令使用
 
 
-`
+<code><pre>
 ssserver -c /etc/shadowsocks.json start
-`
+</code></pre>
 
 开机启动服务
 编写/usr/lib/systemd/system/ssserver.service
