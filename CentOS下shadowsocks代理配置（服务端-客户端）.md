@@ -24,7 +24,7 @@ sudo pip3 install shadowsocks
 
 编写/etc/shadowsocks.json文件，也可以自己定义
 
-`{`
+`{
      "server": "0.0.0.0",
 
     "local_address": "127.0.0.1",
@@ -41,7 +41,7 @@ sudo pip3 install shadowsocks
     "method": "aes-256-cfb"
  
 
-`}`
+}`
 
 
 
