@@ -3,27 +3,29 @@
 * [centos]
 
 
-``
+`
 
 yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
-``
+`
 
 
 * [ubuntu]
 
-``
+`
  apt-get -y install python python-dev python-pip python-setuptools python-m2crypto curl wget unzip gcc swig automake make perl cpio build-essential 
-``
+`
 
 * 一、安装
 shadowsocks服务端和客户端都可以使用python3-pip进行安装，比较方便
 最好用管理员权限装，可以所有用户使用，否则只会装到${HOME}/.local/bin下面
-``
+`
 sudo pip3 install shadowsocks
-``
+`
 * 二、服务端配置
+
 编写/etc/shadowsocks.json文件，也可以自己定义
-``
+
+`
 {
     "server": "0.0.0.0",
     "local_address": "127.0.0.1",
@@ -34,17 +36,21 @@ sudo pip3 install shadowsocks
     "timeout": 600,
     "method": "aes-256-cfb"
 }
-``
+`
+
 配置都能看懂，就不详细说明了
 用下面的命令使用
-``
+
+
+`
 ssserver -c /etc/shadowsocks.json start
-``
+`
+
 开机启动服务
 编写/usr/lib/systemd/system/ssserver.service
 使用绝对路径防止没有加载PATH环境变量
 
-``
+`
 [Unit]
 Description=Shadowsocks server
  
@@ -57,7 +63,7 @@ Group=root
 ExecStart=/usr/local/bin/ssserver -c /etc/shadowsocks.json start
 Restart=on-failure
 
-``
+`
 
 调用sudo systemctl enable ssserver来添加开机启动项
 调用sudo service ssserver start来启动服务
@@ -66,7 +72,8 @@ Restart=on-failure
 
 
 客户端可以使用sslocal命令
-``
+
+`
 => sslocal -h
 usage: sslocal [OPTION]...
 A fast tunnel proxy that helps you bypass firewalls.
@@ -93,11 +100,11 @@ General options:
   -v, -vv                verbose mode
   -q, -qq                quiet mode, only show warnings/errors
   --version              show version information
-``
+`
 开机自启动
 同样编写/usr/lib/systemd/system/sslocal.service
 
-``
+`
 [Unit]
 Description=Shadowsocks client
  
@@ -110,7 +117,8 @@ Group=root
 ExecStart=/usr/local/bin/sslocal -c /etc/shadowsocks.json
 Restart=on-failure
 
-``
+`
+
 
 * 代理设置
 sudo systemctl enable sslocal #添加开机启动项
@@ -126,22 +134,22 @@ sudo apt install proxychains
 
 修改/etc/proxychains.conf
 
-``
+`
 [ProxyList]
 # 新增
 socks5 127.0.0.1 1080
-``
+`
 
 
 使用
 
-proxychains -q git clone xxx
-
+`proxychains -q git clone xxx`
 
 
 * 2.2. privoxy做http代理
 很多情况使用socks5不能代理，需要使用http代理
 可以安装privoxy来讲socks5转成http代理
+
 `sudo apt intall privoxy`
 
 配置
@@ -149,14 +157,19 @@ proxychains -q git clone xxx
 
 编辑/etc/privoxy/config，新增配置
 想配置端口自己搜，默认8118
+
 forward-socks5   /               127.0.0.1:1080 .
+
 改完重启服务
+
 sudo service privoxy restart
+
 使用
 
 直接在需要修改代理的地方加上http://127.0.0.1:8118即可
 命令行配置
-export http_proxy="127.0.0.1:8118"
-export https_proxy="127.0.0.1:8118"
+
+`export http_proxy="127.0.0.1:8118"`
+`export https_proxy="127.0.0.1:8118"`
 
 
