@@ -1,18 +1,18 @@
 本文梳理linux上使用shadowsocks的一些方法和坑
 
-[centos]
+*[centos]
 
-yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
+ yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
 
-[ubuntu]
-'''
-apt-get -y install python python-dev python-pip python-setuptools python-m2crypto curl wget unzip gcc swig automake make perl cpio build-essential 
-'''
-一、安装
+*[ubuntu]
+
+ apt-get -y install python python-dev python-pip python-setuptools python-m2crypto curl wget unzip gcc swig automake make perl cpio build-essential 
+
+* 一、安装
 shadowsocks服务端和客户端都可以使用python3-pip进行安装，比较方便
 最好用管理员权限装，可以所有用户使用，否则只会装到${HOME}/.local/bin下面
 sudo pip3 install shadowsocks
-二、服务端配置
+*二、服务端配置
 编写/etc/shadowsocks.json文件，也可以自己定义
 {
     "server": "0.0.0.0",
@@ -24,10 +24,12 @@ sudo pip3 install shadowsocks
     "timeout": 600,
     "method": "aes-256-cfb"
 }
+
 配置都能看懂，就不详细说明了
 用下面的命令使用
 ssserver -c /etc/shadowsocks.json start
-1. 开机启动服务
+
+开机启动服务
 编写/usr/lib/systemd/system/ssserver.service
 使用绝对路径防止没有加载PATH环境变量
 [Unit]
@@ -43,7 +45,8 @@ ExecStart=/usr/local/bin/ssserver -c /etc/shadowsocks.json start
 Restart=on-failure
 调用sudo systemctl enable ssserver来添加开机启动项
 调用sudo service ssserver start来启动服务
-三、客户端使用
+
+* 三、客户端使用
 客户端可以使用sslocal命令
 
 => sslocal -h
@@ -72,7 +75,8 @@ General options:
   -v, -vv                verbose mode
   -q, -qq                quiet mode, only show warnings/errors
   --version              show version information
-1. 开机自启动
+
+开机自启动
 同样编写/usr/lib/systemd/system/sslocal.service
 
 [Unit]
@@ -86,7 +90,7 @@ User=root
 Group=root
 ExecStart=/usr/local/bin/sslocal -c /etc/shadowsocks.json
 Restart=on-failure
-代理设置
+* 代理设置
 sudo systemctl enable sslocal #添加开机启动项
 sudo service sslocal start  #启动服务
 上面客户端启用仅仅是监听了1080端口做socks5代理，想要使用还需要做处理
@@ -95,6 +99,7 @@ sudo service sslocal start  #启动服务
 不支持可以使用proxychains做命令行代理
 还有部分命令，即使设置了proxy就是不走代理，那么使用proxychains治治他们的脾气
 sudo apt install proxychains
+
 配置
 
 修改/etc/proxychains.conf
