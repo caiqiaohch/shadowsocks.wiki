@@ -1,6 +1,6 @@
 本文梳理linux上使用shadowsocks的一些方法和坑
 
-* [centos]*
+*[centos]*
 
 <pre><code>
 yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
