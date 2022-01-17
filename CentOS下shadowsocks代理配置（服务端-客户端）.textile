@@ -1,12 +1,12 @@
 本文梳理linux上使用shadowsocks的一些方法和坑
 
-* [centos]
+* [centos]*
 
 <pre><code>
 yum install -y unzip openssl-devel gcc swig python python-devel python-setuptools autoconf libtool libevent automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel m2crypto
 </code></pre>
 
-* [ubuntu]
+*[ubuntu]*
 
 <pre><code>
  apt-get -y install python python-dev python-pip python-setuptools python-m2crypto curl wget unzip gcc swig automake make perl cpio build-essential 
@@ -70,7 +70,7 @@ Restart=on-failure
 调用sudo systemctl enable ssserver来添加开机启动项
 调用sudo service ssserver start来启动服务
 
-* 三、客户端使用
+*三、客户端使用*
 
 
 客户端可以使用sslocal命令
